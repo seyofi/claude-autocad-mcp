@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude CAD Bridge: AutoCAD MCP server for Claude (read-only)</title>
+<meta name="description" content="Read-only AutoCAD 2026 connector for Claude: a local MCP server and plug-in that lets Claude read layers, objects, Arabic text, blocks and dimensions. Beta.">
+<link rel="canonical" href="https://seyofi.github.io/claude-autocad-mcp/">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<meta name="theme-color" content="#0F2A43">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Claude CAD Bridge: AutoCAD MCP server for Claude">
+<meta property="og:description" content="Let Claude read the drawing you have open in AutoCAD 2026. Read only. A local MCP server and an AutoCAD plug-in. Beta.">
+<meta property="og:url" content="https://seyofi.github.io/claude-autocad-mcp/">
+<meta property="og:image" content="https://seyofi.github.io/claude-autocad-mcp/assets/social-preview.png">
+<meta property="og:image:alt" content="Claude CAD Bridge: MCP server and AutoCAD 2026 plug-in">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Claude CAD Bridge","description":"A local Model Context Protocol (MCP) server and an AutoCAD 2026 plug-in that let Claude read the open drawing: layers, objects, text, blocks and dimensions. Read only. Beta.","codeRepository":"https://github.com/seyofi/claude-autocad-mcp","programmingLanguage":["Python","C#"],"runtimePlatform":"Windows 11, AutoCAD 2026","inLanguage":["en","ar"],"url":"https://seyofi.github.io/claude-autocad-mcp/"}
+</script>
+<style>
+:root{--navy:#0F2A43;--ink:#E8F1F8;--sky:#38BDF8;--amber:#F59E0B;--mute:#9FB6CA;--card:#0b2036}
+*{box-sizing:border-box}
+body{margin:0;background:#07121e;color:var(--ink);font:17px/1.6 "Segoe UI",Arial,sans-serif}
+a{color:var(--sky)}
+header,main,footer{max-width:960px;margin:0 auto;padding:0 22px}
+.hero{display:flex;gap:34px;align-items:center;padding:56px 0 30px;flex-wrap:wrap}
+.hero img{width:150px;height:150px}
+.hero>div{flex:1 1 380px;min-width:0}
+h1{font-size:2.3rem;line-height:1.15;margin:0 0 10px}
+h2{font-size:1.5rem;margin:44px 0 10px;color:var(--ink)}
+.lead{font-size:1.2rem;color:var(--ink);margin:0 0 14px}
+.lead b{color:var(--amber)}
+.btn{display:inline-block;background:var(--sky);color:#06202f;font-weight:700;padding:11px 20px;border-radius:9px;text-decoration:none;margin:6px 10px 6px 0}
+.btn.alt{background:transparent;color:var(--sky);border:2px solid var(--sky)}
+.card{background:var(--card);border:1px solid #1d4468;border-radius:12px;padding:18px 22px;margin:14px 0}
+table{border-collapse:collapse;width:100%}
+td,th{border-bottom:1px solid #1d4468;padding:9px 10px;text-align:left;vertical-align:top}
+code{font-family:Consolas,monospace;color:var(--amber)}
+img.shot{max-width:100%;height:auto;border-radius:10px;border:1px solid #1d4468;margin:10px 0}
+.note{color:var(--mute);font-size:.95rem}
+[lang=ar]{direction:rtl;text-align:right}
+footer{padding:36px 22px 60px;color:var(--mute);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <img src="assets/logo.png" alt="Claude CAD Bridge logo: an arch bridge and a CAD cross-hair" width="150" height="150">
+    <div>
+      <h1>Claude CAD Bridge: an AutoCAD MCP server for Claude</h1>
+      <p class="lead">Let Claude read the drawing you have open in AutoCAD 2026. <b>Read only.</b></p>
+      <p><a class="btn" href="https://github.com/seyofi/claude-autocad-mcp">View on GitHub</a><a class="btn alt" href="https://github.com/seyofi/claude-autocad-mcp#install">Install guide</a></p>
+      <p class="note">Beta, proof of concept. Windows 11, AutoCAD 2026, Claude Desktop.</p>
+    </div>
+  </div>
+</header>
+<main>
+  <h2>What it does</h2>
+  <p>Claude CAD Bridge is a local <a href="https://modelcontextprotocol.io">Model Context Protocol</a> (MCP) server and an AutoCAD plug-in. After you switch it on inside AutoCAD,
+  Claude can list the layers of the open drawing, count and read objects, read Arabic and English text, block attributes and dimension values, and answer from the real drawing instead of guessing.
+  It cannot change the drawing: there is no write tool, no save and no plot.</p>
+  <div class="card">
+    <table>
+      <tr><th>MCP tool</th><th>What Claude gets</th></tr>
+      <tr><td><code>cad_list_documents</code></td><td>the drawings you exposed (a name and an opaque id, never a file path)</td></tr>
+      <tr><td><code>cad_get_document_summary</code></td><td>units, extents, layouts, number of objects per type</td></tr>
+      <tr><td><code>cad_list_layers</code></td><td>layers with color, on/off, frozen, locked, linetype</td></tr>
+      <tr><td><code>cad_query_entities</code></td><td>model-space objects filtered by type and layer, paged</td></tr>
+      <tr><td><code>cad_get_entity</code></td><td>one object in detail: geometry, length, area, text, block attributes, dimension measurement</td></tr>
+      <tr><td><code>cad_health_check</code></td><td>service status and capability flags</td></tr>
+    </table>
+  </div>
+  <img class="shot" src="assets/tools.png" alt="The six read-only MCP tools of the AutoCAD server, as the server itself lists them" width="960" height="630">
+
+  <h2>How it stays safe</h2>
+  <ul>
+    <li><b>Off until you switch it on:</b> type <code>CCB_ENABLE</code> in AutoCAD and answer Yes. <code>CCB_DISABLE</code> switches it off, and so does 60 minutes without a request.</li>
+    <li><b>Only your Windows account can reach it:</b> a named pipe with a current-user-only ACL, mutual authentication, and an HMAC tag on every message.</li>
+    <li><b>Drawing text is untrusted:</b> control, bidirectional and zero-width characters are stripped and the text is marked as untrusted content.</li>
+    <li><b>Read only, with a latch:</b> objects are opened for reading and every transaction is aborted; any change detected during a read switches the bridge off.</li>
+  </ul>
+  <img class="shot" src="assets/architecture.svg" alt="Architecture: Claude to the MCP server to the AutoCAD plug-in to the open drawing" width="960" height="300">
+
+  <h2>Honest status</h2>
+  <p>Tested with 24 end-to-end tests inside AutoCAD 2026's Core Console on a synthetic drawing, plus about 490 unit, protocol and security tests (last full run 2026-12-16).
+  <b>Not yet tested</b> in the full AutoCAD window, on large real project drawings, or on AutoCAD updates that move to .NET 10. The C# code has had no independent security audit.
+  What a tool returns is sent to the AI model you are chatting with. Not for engineering or code-compliance decisions without checking by a qualified person.</p>
+
+  <h2>Frequently asked questions</h2>
+  <p><b>Can Claude read my AutoCAD drawing?</b> Yes, the one open in AutoCAD 2026 that you expose with <code>CCB_ENABLE</code>.</p>
+  <p><b>Can Claude edit or delete things through this?</b> No. There is no tool that writes.</p>
+  <p><b>Which AutoCAD versions?</b> AutoCAD 2026 only (ACADVER 25.1); other versions are refused.</p>
+  <p><b>Which AI apps?</b> Claude Desktop has been tested. The server speaks standard MCP over STDIO, so other MCP clients may work; they have not been tested.</p>
+
+  <section lang="ar">
+    <h2>ربط Claude مع AutoCAD</h2>
+    <p>أداة تجعل <b>Claude يقرأ رسم AutoCAD 2026 المفتوح للقراءة فقط</b>: الطبقات، الخطوط والأشكال بقياساتها، النصوص العربية والإنجليزية، البلوكات وأرقامها، والأبعاد.
+    هي خادم MCP محلي مع ملحق لبرنامج أوتوكاد. لا توجد أي أداة للتعديل أو الحفظ أو الطباعة، ولا تعمل إلا بعد أن تكتب <code dir="ltr">CCB_ENABLE</code> في AutoCAD.
+    الحالة: تجريبية. ما تقرؤه الأداة يُرسل إلى مزود الذكاء الاصطناعي الذي تحادثه، فلا تفعّلها على رسم ممنوع مشاركته.</p>
+  </section>
+</main>
+<footer>
+  <p>No open-source license has been chosen yet; until one is added, all rights are reserved. AutoCAD is a trademark of Autodesk, Inc. and Claude is a trademark of Anthropic, PBC.
+  This project is independent and is not affiliated with or endorsed by either company. Source and documents: <a href="https://github.com/seyofi/claude-autocad-mcp">github.com/seyofi/claude-autocad-mcp</a>.</p>
+</footer>
+</body>
+</html>

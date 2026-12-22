@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://seyofi.github.io/claude-autocad-mcp/sitemap.xml
