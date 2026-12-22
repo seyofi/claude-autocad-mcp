@@ -9,7 +9,7 @@ version = "0.1.0"
 description = "Claude CAD Bridge: a read-only AutoCAD 2026 connector for Claude (local MCP server and AutoCAD plug-in). Beta."
 readme = "README.md"
 requires-python = ">=3.11"
-license = "LicenseRef-Proprietary"
+license = "MIT"
 authors = [{ name = "Claude CAD Bridge project" }]
 classifiers = [
     "Development Status :: 4 - Beta",

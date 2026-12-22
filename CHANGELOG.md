@@ -35,4 +35,4 @@ A local MCP server (Python) and an AutoCAD 2026 plug-in (C#, .NET 8) that let Cl
 ### Limits
 
 - AutoCAD 2026 only (ACADVER 25.1). Model space only. At most 50,000 objects scanned per request, 200 rows per page.
-- No open-source license has been chosen yet; all rights are reserved until one is added.
+- Released under the MIT License (the `LICENSE` file was added minutes after the first push, and this release's tag was moved to include it).

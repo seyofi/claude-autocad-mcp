@@ -114,5 +114,5 @@ Some design documents point to evidence files under `docs/audit/`; that evidence
 
 ## License and trademarks
 
-No open-source license has been chosen yet; until one is added, all rights are reserved. Dependencies keep their own licenses (see [SUPPLY_CHAIN](docs/SUPPLY_CHAIN.md)).
+Released under the [MIT License](LICENSE): you may use, copy, modify and distribute it, and it comes without any warranty. Dependencies keep their own licenses (see [SUPPLY_CHAIN](docs/SUPPLY_CHAIN.md)).
 AutoCAD is a trademark of Autodesk, Inc. and Claude is a trademark of Anthropic, PBC. This project is independent and is not affiliated with or endorsed by either company.
