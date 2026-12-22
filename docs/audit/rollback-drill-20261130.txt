@@ -1,0 +1,163 @@
+# Rollback drill evidence - 2026-11-30 (UTC times inside). Raw, unedited output of three runs.
+# Run 1 = main drill (A/N/B/C + baseline test run); Run 2 = baseline tests with failure detail; Run 3 = path-based restores (D1-D3).
+# Active-tree snapshots before/after each run are identical (see the last lines of runs 1 and 3).
+
+########## RUN 1 ##########
+################ ROLLBACK DRILL 2026-11-30T14:10:47Z ################
+== 0. ACTIVE TREE SNAPSHOT (before) ==
+  HEAD=f1a74260c52eef5f1b62058d6d3350572740bc8f  branch=main  status_lines=0
+  refs_digest=22abe8fba52dcac8  index_digest=656c23f5dbaa9de5
+  tracked-files: files=61 digest=acabac2d4d54ddbb22de96398db4595a208eadf868548c16d60650cc2257c060
+  venv_file_count=5370  tools_file_count=3678
+  backups(excl. drill): 9ae50919b780a66b files=8
+  worktrees: 1
+baseline commit=3e419f1d5fda7bc80fe8c19784a28b950177b1ad
+baseline tree  =c7f586ac4d6642bdc0b5fc67ce836cb7168ed000
+commits since baseline (newest first): f1a7426 12961c6 
+
+== 1. create disposable worktrees (detached) ==
+HEAD is now at 3e419f1 checkpoint: verified baseline before permission-security remediation
+HEAD is now at f1a7426 feat(security): hash-pinned supply chain, audited dependencies, permission-policy evidence
+HEAD is now at f1a7426 feat(security): hash-pinned supply chain, audited dependencies, permission-policy evidence
+HEAD is now at f1a7426 feat(security): hash-pinned supply chain, audited dependencies, permission-policy evidence
+D:/Claude-CAD-Bridge                                   f1a7426 [main]
+D:/Claude-CAD-Bridge/backups/rollback_drill/A-baseline 3e419f1 (detached HEAD)
+D:/Claude-CAD-Bridge/backups/rollback_drill/B-revert   f1a7426 (detached HEAD)
+D:/Claude-CAD-Bridge/backups/rollback_drill/C-reset    f1a7426 (detached HEAD)
+D:/Claude-CAD-Bridge/backups/rollback_drill/N-negative f1a7426 (detached HEAD)
+
+== A. side-by-side baseline checkout (non-destructive procedure) ==
+  tree(HEAD)=c7f586ac4d6642bdc0b5fc67ce836cb7168ed000  equals baseline tree: YES
+  status lines (incl. ignored): 0
+  A filesystem digest: files=31 digest=b27a620e55c6c1ad909bbfe9e02c2ca9281bc3fcd790d4155e737bf0c36060a7
+
+== N. NEGATIVE CONTROL: the earlier partial command (git checkout <baseline> -- <3 paths>) ==
+  files still differing from baseline after the partial restore:
+     30     A
+     11     M
+  total differing: 41   (added-later files still present, e.g.: .claude/hooks/mcp_approval_gate.py .claude/settings.json docs/PERMISSION_POLICY.md )
+  N filesystem digest: files=61 digest=4c913da0bd409ba8a08b3652d9e21cf73c96568060d3123ff86ea9512f239a78
+  equals A: NO (partial restore is INCOMPLETE - confirmed)
+
+== B. history-preserving rollback: git revert --no-commit $(git rev-list baseline..HEAD) ==
+  revert exit: 0
+  unmerged paths: 0
+  index == baseline tree: YES
+  write-tree=c7f586ac4d6642bdc0b5fc67ce836cb7168ed000  equals baseline tree: YES
+  B filesystem digest: files=31 digest=b27a620e55c6c1ad909bbfe9e02c2ca9281bc3fcd790d4155e737bf0c36060a7
+  equals A: YES
+
+== C. destructive in-place rollback (reset --hard + clean -fdx) - DISPOSABLE WORKTREE ONLY ==
+  dirty state before rollback: porcelain(+ignored) lines=10
+  --- dry run: git clean -ndx (what -x would delete) ---
+    Would remove .pytest_cache/
+    Would remove .tools/
+    Would remove .venv/
+    Would remove backups/
+    Would remove logs/mcp_policy_decisions.log
+    Would remove scratch_new_file.txt
+    Would remove src/claude_cad_bridge.egg-info/
+    Would remove src/claude_cad_bridge/__pycache__/
+HEAD is now at 3e419f1 checkpoint: verified baseline before permission-security remediation
+    Removing .pytest_cache/
+    Removing .tools/
+    Removing .venv/
+    Removing backups/
+    Removing logs/mcp_policy_decisions.log
+    Removing scratch_new_file.txt
+    Removing src/claude_cad_bridge.egg-info/
+    Removing src/claude_cad_bridge/__pycache__/
+  HEAD tree=c7f586ac4d6642bdc0b5fc67ce836cb7168ed000  equals baseline tree: YES
+  status lines (incl. ignored) after: 0
+  C filesystem digest: files=31 digest=b27a620e55c6c1ad909bbfe9e02c2ca9281bc3fcd790d4155e737bf0c36060a7
+  equals A: YES
+
+== T. run the BASELINE test-suite against the baseline worktree (scratch interpreter, dependencies read from the active venv) ==
+  claude_cad_bridge loaded from: D:\Claude-CAD-Bridge\backups\rollback_drill\A-baseline\src\claude_cad_bridge\__init__.py
+  E       AssertionError: setup.ps1: virtual environment missing at 'D:\Claude-CAD-Bridge\backups\rollback_drill\A-baseline\.venv' (CheckOnly: not creating it).
+  E         
+  E       assert 3 == 0
+  E        +  where 3 = CompletedProcess(args=['C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\powershell.EXE', '-NoProfile', '-NonInteractiv...onment missing at 'D:\\Claude-CAD-Bridge\\backups\\rollback_drill\\A-baseline\\.venv' (CheckOnly: not creating it).\n").returncode
+  
+  tests\test_environment.py:113: AssertionError
+  =========================== short test summary info ===========================
+  SKIPPED [1] tests\test_security.py:488: ACL guard applies to the real deployment folder D:\Claude-CAD-Bridge only
+  FAILED tests/test_environment.py::test_tests_run_inside_the_project_local_virtualenv
+  FAILED tests/test_environment.py::test_official_mcp_sdk_is_installed_in_the_venv_at_the_pinned_version
+  FAILED tests/test_environment.py::test_server_starts_with_the_direct_launch_command_and_a_minimal_environment
+  FAILED tests/test_environment.py::test_server_launches_through_project_local_powershell_script
+  FAILED tests/test_environment.py::test_run_script_forwards_args_and_rejects_unknown_options
+  FAILED tests/test_environment.py::test_setup_script_check_only_passes - Asser...
+  6 failed, 116 passed, 1 skipped in 55.45s
+
+== X. cleanup ==
+  worktrees now: 1; drill dir exists: NO; .git/worktrees exists: NO
+
+== Y. ACTIVE TREE SNAPSHOT (after) ==
+  HEAD=f1a74260c52eef5f1b62058d6d3350572740bc8f  branch=main  status_lines=0
+  refs_digest=22abe8fba52dcac8  index_digest=656c23f5dbaa9de5
+  tracked-files: files=61 digest=acabac2d4d54ddbb22de96398db4595a208eadf868548c16d60650cc2257c060
+  venv_file_count=5370  tools_file_count=3678
+  backups(excl. drill): 9ae50919b780a66b files=8
+  worktrees: 1
+ACTIVE TREE UNCHANGED: snapshots identical
+
+########## RUN 2 (tests, failure detail) ##########
+HEAD is now at 3e419f1 checkpoint: verified baseline before permission-security remediation
+E   AssertionError: assert WindowsPath('D:/Claude-CAD-Bridge/backups/rollback_drill/scratch-venv') == WindowsPath('D:/Claude-CAD-Bridge/backups/rollback_drill/A-baseline/.venv')
+D:\Claude-CAD-Bridge\backups\rollback_drill\A-baseline\tests\test_environment.py:28: AssertionError: assert WindowsPath('D:/Claude-CAD-Bridge/backups/rollback_drill/scratch-venv') == WindowsPath('D:/Claude-CAD-Bridge/backups/rollback_drill/A-baseline/.venv')
+E   AssertionError: assert WindowsPath('D:/Claude-CAD-Bridge/backups/rollback_drill/A-baseline/.venv') in <WindowsPath.parents>
+D:\Claude-CAD-Bridge\backups\rollback_drill\A-baseline\tests\test_environment.py:44: AssertionError: assert WindowsPath('D:/Claude-CAD-Bridge/backups/rollback_drill/A-baseline/.venv') in <WindowsPath.parents>
+E   FileNotFoundError: [WinError 2] The system cannot find the file specified
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\subprocess.py:1554: FileNotFoundError: [WinError 2] The system cannot find the file specified
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\queue.py:209: _queue.Empty
+D:\Claude-CAD-Bridge\backups\rollback_drill\A-baseline\tests\test_environment.py:103: assert 3 == 2
+E   AssertionError: setup.ps1: virtual environment missing at 'D:\Claude-CAD-Bridge\backups\rollback_drill\A-baseline\.venv' (CheckOnly: not creating it).
+D:\Claude-CAD-Bridge\backups\rollback_drill\A-baseline\tests\test_environment.py:113: AssertionError: setup.ps1: virtual environment missing at 'D:\Claude-CAD-Bridge\backups\rollback_drill\A-baseline\.venv' (CheckOnly: not creating it).
+FAILED tests/test_environment.py::test_tests_run_inside_the_project_local_virtualenv
+FAILED tests/test_environment.py::test_official_mcp_sdk_is_installed_in_the_venv_at_the_pinned_version
+FAILED tests/test_environment.py::test_server_starts_with_the_direct_launch_command_and_a_minimal_environment
+FAILED tests/test_environment.py::test_server_launches_through_project_local_powershell_script
+FAILED tests/test_environment.py::test_run_script_forwards_args_and_rejects_unknown_options
+FAILED tests/test_environment.py::test_setup_script_check_only_passes - Asser...
+6 failed, 116 passed, 1 skipped in 55.36s
+--- non-environment tests only (deselect test_environment.py) ---
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_security.py:488: ACL guard applies to the real deployment folder D:\Claude-CAD-Bridge only
+111 passed, 1 skipped in 34.15s
+cleanup: worktrees=1 drill_exists=NO status_lines=0 HEAD=f1a7426
+
+########## RUN 3 ##########
+################ ROLLBACK DRILL PART 2 (path-based, git restore) 2026-11-30T14:18:12Z ################
+reference digests: baseline[files=31 digest=b27a620e55c6c1ad909bbfe9e02c2ca9281bc3fcd790d4155e737bf0c36060a7]  layers-1-2[files=34 digest=ada2773a3c149670cf63787c4bbfff313407e9da9044a816e86e80ecb7ec46db]
+
+== D1. git restore --source=<baseline> --staged --worktree -- .   (one-line, complete for tracked files) ==
+  exit=0
+  status lines: 43 (staged deletions of added files expected)
+  index tree == baseline tree: YES
+  filesystem digest == baseline: YES
+
+== D2. the earlier PERMISSION_POLICY command, made complete: git restore --source=<baseline> --staged --worktree -- .claude src tests ==
+  exit=0
+  differing from baseline (expected: only paths OUTSIDE .claude/src/tests):
+          1 CHANGELOG.md
+          1 README.md
+          1 SECURITY.md
+         17 docs
+          1 pyproject.toml
+          1 requirements-build-hashed.txt
+          1 requirements-build.txt
+          1 requirements-hashed.txt
+          8 scripts
+  inside the three paths: 0 differing files (0 = complete)
+  added test files removed: YES   hook removed: YES
+
+== D3. roll back ONLY the supply-chain step (target tag layers-1-2-implemented) ==
+  exit=0
+  index tree == layers-1-2 tree: YES
+  filesystem digest == layers-1-2: YES
+  supply-chain files gone: YES   hook (layer 2) still present: YES
+
+== cleanup ==
+worktrees=1 drill_exists=NO
+ACTIVE TREE UNCHANGED (HEAD/status/index/refs identical): f1a74260c52eef5f1b62058d6d3350572740bc8f 0 656c23f5dbaa9de5 22abe8fba52dcac8

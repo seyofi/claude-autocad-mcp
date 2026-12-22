@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="t">
+  <title id="t">Claude CAD Bridge</title>
+  <rect width="512" height="512" rx="112" fill="#0F2A43"/>
+  <!-- bridge: banks, deck, arch and hangers -->
+  <rect x="72" y="332" width="40" height="52" rx="6" fill="#E8F1F8"/>
+  <rect x="400" y="332" width="40" height="52" rx="6" fill="#E8F1F8"/>
+  <g stroke="#38BDF8" stroke-width="10" stroke-linecap="round">
+    <line x1="160" y1="332" x2="160" y2="264"/>
+    <line x1="208" y1="332" x2="208" y2="236"/>
+    <line x1="256" y1="332" x2="256" y2="226"/>
+    <line x1="304" y1="332" x2="304" y2="236"/>
+    <line x1="352" y1="332" x2="352" y2="264"/>
+  </g>
+  <path d="M96 332 Q256 120 416 332" fill="none" stroke="#38BDF8" stroke-width="16" stroke-linecap="round"/>
+  <line x1="92" y1="332" x2="420" y2="332" stroke="#E8F1F8" stroke-width="16" stroke-linecap="round"/>
+  <!-- CAD cross-hair: the cursor that only looks -->
+  <g stroke="#F59E0B" stroke-width="9" stroke-linecap="round" fill="none">
+    <circle cx="392" cy="132" r="34"/>
+    <line x1="392" y1="80" x2="392" y2="106"/>
+    <line x1="392" y1="158" x2="392" y2="184"/>
+    <line x1="340" y1="132" x2="366" y2="132"/>
+    <line x1="418" y1="132" x2="444" y2="132"/>
+  </g>
+  <circle cx="392" cy="132" r="6" fill="#F59E0B"/>
+</svg>

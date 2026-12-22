@@ -1,0 +1,143 @@
+{
+ "H_canonical": "{\"client\":{\"name\":\"claude-cad-bridge-server\",\"pid\":4242,\"version\":\"0.1.0\"},\"id\":\"00000000-0000-4000-8000-000000000001\",\"nonce_c\":\"QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl8\",\"type\":\"hello\",\"v\":[2],\"want_class\":\"READ\"}",
+ "H_len": 218,
+ "A_canonical": "{\"build\":\"0.0.0-g1a+fake\",\"caps\":[\"cancel\",\"cursor\"],\"id\":\"00000000-0000-4000-8000-000000000001\",\"limits\":{\"max_frame\":1048576,\"max_inflight\":1,\"ping_ms\":5000,\"read_returned\":5000,\"read_scanned\":50000},\"max_class\":\"READ\",\"nonce_s\":\"YGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn8\",\"pid\":1717,\"session_id\":\"EBESExQVFhcYGRobHB0eHw\",\"type\":\"hello_ack\",\"v\":2}",
+ "A_len": 351,
+ "T_hex": "ed78a2ead0d7d28cf62e021895c691645b134af1c429497202645e6a1282db3c",
+ "proof_s": "BJJkynDpUyLRtGWCCT3cbSnTMHFiJnN5tShW5cPVm7Q",
+ "proof_c": "TUPchqWEbQ83fazWhZ5V4kI39XgH3Kmj2BCpd9HEjAM",
+ "ok_proof": "IUxdY5KtLcPOGF7cnOLH7PXSUCJfVXOseI0XHeCAeiQ",
+ "proof_s_hex": "049264ca70e95322d1b46582093ddc6d29d3307162267379b52856e5c3d59bb4",
+ "proof_c_hex": "4d43dc86a5846d0f377dacd6859e55e24237f57807dca9a3d810a977d1c48c03",
+ "v1_proof_s": "O3ZSwOQ2JXESBGdUHfS7auPLFW4HjeVAwRkTGVX1fbY",
+ "v1_proof_c": "RAPPLp6jT_F0n9w4-6GWOaxCoXqB13IKTyNKQEtRQJA",
+ "reflection_differs": true,
+ "two_canonicalisers_agree": true,
+ "mutation_table_sha256": "355ec18efa5632f0d68c5887b3fe3c6b21e3edb2d97412501f9d7c2bf46d3daf",
+ "mutation_total": 55,
+ "v2_detected": 55,
+ "v1_detected": 11,
+ "v1_undetected_count": 44,
+ "v1_undetected_examples": [
+  "hello.client.name changed",
+  "hello.client.version changed",
+  "hello.id changed",
+  "hello.type changed",
+  "hello.v.0 changed",
+  "hello.want_class changed",
+  "hello.<root>.id removed",
+  "hello.<root>.type removed",
+  "hello.<root>.v removed",
+  "hello.<root>.want_class removed",
+  "hello.<root> + unknown field",
+  "hello.client.name removed",
+  "hello.client.version removed",
+  "hello.client + unknown field",
+  "hello.v + element",
+  "hello_ack.build changed",
+  "hello_ack.caps.0 changed",
+  "hello_ack.caps.1 changed",
+  "hello_ack.id changed",
+  "hello_ack.limits.max_frame changed",
+  "hello_ack.limits.max_inflight changed",
+  "hello_ack.limits.ping_ms changed",
+  "hello_ack.limits.read_scanned changed",
+  "hello_ack.limits.read_returned changed",
+  "hello_ack.max_class changed",
+  "hello_ack.type changed",
+  "hello_ack.v changed",
+  "hello_ack.<root>.build removed",
+  "hello_ack.<root>.caps removed",
+  "hello_ack.<root>.id removed",
+  "hello_ack.<root>.limits removed",
+  "hello_ack.<root>.max_class removed",
+  "hello_ack.<root>.type removed",
+  "hello_ack.<root>.v removed",
+  "hello_ack.<root> + unknown field",
+  "hello_ack.caps + element",
+  "hello_ack.caps reordered",
+  "hello_ack.caps - element",
+  "hello_ack.limits.max_frame removed",
+  "hello_ack.limits.max_inflight removed",
+  "hello_ack.limits.ping_ms removed",
+  "hello_ack.limits.read_scanned removed",
+  "hello_ack.limits.read_returned removed",
+  "hello_ack.limits + unknown field"
+ ],
+ "sample_rows": [
+  {
+   "mutation": "hello.v.0 changed",
+   "T_prefix": "33b43d1f0e95",
+   "proof_s_prefix": "MCEI8rAJlL",
+   "v2_detected": true,
+   "v1_detected": false
+  },
+  {
+   "mutation": "hello.want_class changed",
+   "T_prefix": "cb767fafe4db",
+   "proof_s_prefix": "vZhe9xGASk",
+   "v2_detected": true,
+   "v1_detected": false
+  },
+  {
+   "mutation": "hello.v + element",
+   "T_prefix": "97744c06dda7",
+   "proof_s_prefix": "Se7SKaQ-UR",
+   "v2_detected": true,
+   "v1_detected": false
+  },
+  {
+   "mutation": "hello_ack.build changed",
+   "T_prefix": "11a522e08caf",
+   "proof_s_prefix": "ExoigtNJCL",
+   "v2_detected": true,
+   "v1_detected": false
+  },
+  {
+   "mutation": "hello_ack.limits.max_frame changed",
+   "T_prefix": "aa068836e724",
+   "proof_s_prefix": "oKNkxi0OjL",
+   "v2_detected": true,
+   "v1_detected": false
+  },
+  {
+   "mutation": "hello_ack.max_class changed",
+   "T_prefix": "46c0b04d2802",
+   "proof_s_prefix": "p_IowLzceR",
+   "v2_detected": true,
+   "v1_detected": false
+  },
+  {
+   "mutation": "hello_ack.v changed",
+   "T_prefix": "67a1f2272061",
+   "proof_s_prefix": "5Ml6TUIkU5",
+   "v2_detected": true,
+   "v1_detected": false
+  },
+  {
+   "mutation": "hello_ack.caps reordered",
+   "T_prefix": "1b20f79b2efe",
+   "proof_s_prefix": "o75GFd8zvK",
+   "v2_detected": true,
+   "v1_detected": false
+  },
+  {
+   "mutation": "hello_ack.caps - element",
+   "T_prefix": "7405309c8f44",
+   "proof_s_prefix": "DXgFXmdG4f",
+   "v2_detected": true,
+   "v1_detected": false
+  },
+  {
+   "mutation": "hello_ack.limits.max_frame removed",
+   "T_prefix": "abfde86190e2",
+   "proof_s_prefix": "Jj4VrbF2Ol",
+   "v2_detected": true,
+   "v1_detected": false
+  }
+ ],
+ "swap_roles_rejected": true,
+ "pid_order_matters": true,
+ "benign_reencoding_same_T": true,
+ "v1_proofs_under_v2_label_fail": true
+}

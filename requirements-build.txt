@@ -1,0 +1,5 @@
+# Installer + build tooling, exact pins (hashes in requirements-build-hashed.txt).
+# pip>=26.2 fixes CVE-2026-13346 / PYSEC-2026-3721 (installer handling of doubly-encoded index URLs); setuptools is the build backend.
+# Used with: pip install --no-build-isolation -e .   so the build backend is the pinned+hashed one, not a fresh unpinned download.
+pip==26.3
+setuptools==84.2.1

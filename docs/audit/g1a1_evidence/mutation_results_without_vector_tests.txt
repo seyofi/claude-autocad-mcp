@@ -1,0 +1,13 @@
+N01 transcript omits the hello | KILLED | FAILED tests/test_protocol_amendment.py::test_nt12_every_parameter_mutation_changes_the_transcript_a
+N02 transcript omits hello_ack.limits | KILLED | FAILED tests/test_protocol_properties.py::test_kg1_closed_changed_negotiated_parameters_fail_the_pro
+N03 transcript omits hello_ack.max_class | KILLED | FAILED tests/test_protocol_properties.py::test_kg1_closed_changed_negotiated_parameters_fail_the_pro
+N04 transcript omits the length prefixes | KILLED | FAILED tests/test_protocol_amendment.py::test_nt12_every_parameter_mutation_changes_the_transcript_a
+N05 proof_s omits the transcript | KILLED | FAILED tests/test_protocol_properties.py::test_client_rejects_a_forged_connector_proof
+N06 proof_c omits proof_s | KILLED | FAILED tests/test_protocol_amendment.py::test_nt13_nt14_nt15_role_domain_pid_and_version_confusion_a
+N07 proof_c uses the connector label | KILLED | FAILED tests/test_protocol_amendment.py::test_nt13_nt14_nt15_role_domain_pid_and_version_confusion_a
+N08 pid order not swapped in proof_c | KILLED | FAILED tests/test_protocol_amendment.py::test_nt13_nt14_nt15_role_domain_pid_and_version_confusion_a
+N09 ok_proof omits the transcript | KILLED | FAILED tests/test_protocol_amendment.py::test_nt20_a_forged_auth_ok_never_makes_the_client_ready[sam
+N12 connector ignores the hello in the transcript | KILLED | FAILED tests/test_protocol_conformance.py::test_pt02_bad_magic_closes_connection[True]
+N14 connector sends a constant ok_proof | KILLED | FAILED tests/test_protocol_conformance.py::test_pt02_bad_magic_closes_connection[True]
+N15 client hashes an empty hello | KILLED | FAILED tests/test_protocol_conformance.py::test_pt18_replaying_a_recorded_session_is_useless
+killed: 12 survived: 0 pattern problems: 0 total: 12

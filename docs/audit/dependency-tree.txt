@@ -1,0 +1,61 @@
+﻿# DIRECT runtime requirements (pyproject.toml [project].dependencies)
+mcp 2.3.0
+    anyio 4.16.0
+        idna 3.20
+        typing-extensions 4.16.0
+    httpx2 2.16.2
+        anyio 4.16.0 (*)
+        httpcore2 2.16.2
+            h11 0.16.0
+            truststore 0.10.5
+        idna 3.20
+        truststore 0.10.5
+    jsonschema 4.26.0
+        attrs 26.1.0
+        jsonschema-specifications 2025.9.1
+            referencing 0.37.0
+                attrs 26.1.0
+                rpds-py 2026.9.1
+        referencing 0.37.0 (*)
+        rpds-py 2026.9.1
+    mcp-types 2.3.0
+        pydantic 2.14.4
+            annotated-types 0.8.0
+            pydantic-core 2.50.5
+                typing-extensions 4.16.0
+            typing-extensions 4.16.0
+            typing-inspection 0.4.5
+                typing-extensions 4.16.0
+        typing-extensions 4.16.0
+    opentelemetry-api 1.45.2
+        typing-extensions 4.16.0
+    pydantic 2.14.4 (*)
+    pyjwt[crypto] 2.15.1
+        cryptography 50.0.2
+            cffi 2.1.1
+                pycparser 3.12
+    python-multipart 0.0.34
+    pywin32 312
+    sse-starlette 3.7.1
+        anyio 4.16.0 (*)
+        starlette 1.10.0
+            anyio 4.16.0 (*)
+    starlette 1.10.0 (*)
+    typing-extensions 4.16.0
+    typing-inspection 0.4.5 (*)
+    uvicorn 0.55.0
+        click 8.5.1
+        h11 0.16.0
+anyio 4.16.0 (*)
+jsonschema 4.26.0 (*)
+
+# DIRECT dev requirement ([project.optional-dependencies].dev)
+pytest 9.2.0
+    colorama 0.4.6
+    iniconfig 2.3.1
+    packaging 26.4
+    pluggy 1.7.0
+    pygments 2.21.0
+
+(*) = already expanded above
+packages reached from direct requirements: 35 | installed but unreachable (excluding tooling): none

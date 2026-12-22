@@ -1,0 +1,45 @@
+[build-system]
+# Exact pin, hashes in requirements-build-hashed.txt; setup.ps1 installs with --no-build-isolation so this exact backend is used.
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-cad-bridge"
+version = "0.1.0"
+description = "Claude CAD Bridge: a read-only AutoCAD 2026 connector for Claude (local MCP server and AutoCAD plug-in). Beta."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "LicenseRef-Proprietary"
+authors = [{ name = "Claude CAD Bridge project" }]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: Microsoft :: Windows",
+    "Private :: Do Not Upload",
+]
+
+# Direct runtime dependencies are pinned to the exact versions that POC-01 was
+# developed and tested against (see ENVIRONMENT.md and requirements-lock.txt for
+# the full transitive set). `mcp` is the official Model Context Protocol Python SDK.
+dependencies = [
+    "mcp==2.3.0",
+    "anyio==4.16.0",
+    "jsonschema==4.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+]
+
+[project.scripts]
+claude-cad-bridge = "claude_cad_bridge.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"

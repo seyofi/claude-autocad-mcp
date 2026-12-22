@@ -1,0 +1,133 @@
+{
+ "T_hex": "897f3d15113d202e022997eb2355f844c1b3f76a18e33ec10c250eb8691530db",
+ "proof_s": "LzGt7mcOFdiOxGBbXSHvUgfFp6tM0DgMvyBFnJCY1kk",
+ "proof_c": "zTDnX-JzS_0yLh1f30hblspe-TjQOaFor2oSbh36kGM",
+ "ok_proof": "IPamrEDGhnjFl9wFEyVZ0V-1GmDalWmFb4IY9xB_ZO4",
+ "session_secret_hex": "821a9fff4c9e11667cd76f72f139182ded129129a0ea6439ab9bcfd6f5c1fc56",
+ "K_c2s_hex": "2d52cedd14a9d9230e7ba0811b25690bb0df186b5c9493e2909d5d3da14524ba",
+ "K_s2c_hex": "b4f2f480f3eb1124bd4bc0d673be0572113887be24a639cf137b740cba6a1fa4",
+ "vector_frames": [
+  {
+   "direction": "c2s",
+   "counter": 0,
+   "payload": "{\"id\":\"00000000-0000-4000-8000-000000000001\",\"seq\":1,\"type\":\"ping\",\"v\":3}",
+   "payload_len": 73,
+   "tag_hex": "70e57fe1f5be45cb46702b5585849555fcbe5b93e13a1ccf88de5592a091b182",
+   "frame_hex": "43434233000000497b226964223a2230303030303030302d303030302d343030302d383030302d303030303030303030303031222c22736571223a312c2274797065223a2270696e67222c2276223a337d70e57fe1f5be45cb46702b5585849555fcbe5b93e13a1ccf88de5592a091b182"
+  },
+  {
+   "direction": "s2c",
+   "counter": 0,
+   "payload": "{\"id\":\"00000000-0000-4000-8000-000000000001\",\"seq\":1,\"type\":\"pong\",\"v\":3}",
+   "payload_len": 73,
+   "tag_hex": "2d287b27e290a459516275b47da09c386ae614d2727438325f99a714f98ba86e",
+   "frame_hex": "43434233000000497b226964223a2230303030303030302d303030302d343030302d383030302d303030303030303030303031222c22736571223a312c2274797065223a22706f6e67222c2276223a337d2d287b27e290a459516275b47da09c386ae614d2727438325f99a714f98ba86e"
+  },
+  {
+   "direction": "c2s",
+   "counter": 1,
+   "payload": "{\"args\":{},\"class\":\"READ\",\"deadline_ms\":10000,\"id\":\"00000000-0000-4000-8000-000000000002\",\"seq\":2,\"tool\":\"cad_list_documents\",\"type\":\"request\",\"v\":3}",
+   "payload_len": 149,
+   "tag_hex": "9d08ba6412d980aee8d506f27d39c5bb6a16b83fecbfb59b0d8dd84295508799",
+   "frame_hex": "43434233000000957b2261726773223a7b7d2c22636c617373223a2252454144222c22646561646c696e655f6d73223a31303030302c226964223a2230303030303030302d303030302d343030302d383030302d303030303030303030303032222c22736571223a322c22746f6f6c223a226361645f6c6973745f646f63756d656e7473222c2274797065223a2272657175657374222c2276223a337d9d08ba6412d980aee8d506f27d39c5bb6a16b83fecbfb59b0d8dd84295508799"
+  },
+  {
+   "direction": "s2c",
+   "counter": 1,
+   "payload": "{\"audit_head\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"id\":\"00000000-0000-4000-8000-000000000002\",\"ok\":true,\"result\":{\"documents\":[{\"doc\":\"d-0001\",\"saved\":true}]},\"seq\":2,\"truncated\":false,\"type\":\"response\",\"v\":3}",
+   "payload_len": 240,
+   "tag_hex": "696980d4d54a1ad7c4e2f776d39b3c618857e90e75a93f30ab568e65d0f8f360",
+   "frame_hex": "43434233000000f07b2261756469745f68656164223a2230303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030303030222c226964223a2230303030303030302d303030302d343030302d383030302d303030303030303030303032222c226f6b223a747275652c22726573756c74223a7b22646f63756d656e7473223a5b7b22646f63223a22642d30303031222c227361766564223a747275657d5d7d2c22736571223a322c227472756e6361746564223a66616c73652c2274797065223a22726573706f6e7365222c2276223a337d696980d4d54a1ad7c4e2f776d39b3c618857e90e75a93f30ab568e65d0f8f360"
+  }
+ ],
+ "c2s_stream_sha256": "3be2c71898698887321d6c5b33e8d429fbbabb8f3fc9e133444f0aea8a8ae57e",
+ "s2c_stream_sha256": "01b9434b5bc7506cc0d8b9bbb908c86ffdccd29f2e0ebbb5b2b6be54d10b5133",
+ "mutation_table_sha256": "bb93f786c7738068bcc444c3c7cc244edd755392510ef33e45a82cdf328e432e",
+ "attack_experiment": {
+  "mutations": 110,
+  "detected": 110,
+  "undetected": [],
+  "by_class": {
+   "forged frame (random tag) appended": {
+    "total": 8,
+    "detected": 8
+   },
+   "frame dropped": {
+    "total": 7,
+    "detected": 7
+   },
+   "frame duplicated": {
+    "total": 8,
+    "detected": 8
+   },
+   "frame replayed at the end": {
+    "total": 8,
+    "detected": 8
+   },
+   "frames swapped": {
+    "total": 7,
+    "detected": 7
+   },
+   "length field changed": {
+    "total": 8,
+    "detected": 8
+   },
+   "payload byte flipped": {
+    "total": 24,
+    "detected": 24
+   },
+   "tag bit flipped": {
+    "total": 16,
+    "detected": 16
+   },
+   "tag stripped": {
+    "total": 8,
+    "detected": 8
+   },
+   "tag truncated by one byte": {
+    "total": 8,
+    "detected": 8
+   },
+   "tag zeroed": {
+    "total": 8,
+    "detected": 8
+   }
+  },
+  "reflection_total": 8,
+  "reflection_detected": 8,
+  "cross_session_total": 8,
+  "cross_session_detected": 8,
+  "tail_truncations": 7,
+  "tail_silent_without_shutdown_rule": 7,
+  "tail_detected_with_shutdown_rule": 7
+ },
+ "v2_comparison": {
+  "field_mutations": 57,
+  "accepted_by_v2_receiver_as_schema_valid": 21,
+  "of_which_not_stopped_by_the_sequence_rules": 10,
+  "accepted_by_v3_receiver": 0,
+  "accepted_fields": [
+   "ping.seq",
+   "request.deadline_ms",
+   "request.seq",
+   "ping.seq",
+   "request.args.limit",
+   "request.args.types.0",
+   "request.args.types.1",
+   "request.deadline_ms",
+   "request.doc",
+   "request.seq",
+   "cancel.seq",
+   "ping.seq",
+   "request.args.count",
+   "request.deadline_ms",
+   "request.seq",
+   "pong.seq",
+   "response.result.documents.0.doc",
+   "response.seq",
+   "pong.seq",
+   "response.error.message",
+   "response.seq"
+  ]
+ }
+}

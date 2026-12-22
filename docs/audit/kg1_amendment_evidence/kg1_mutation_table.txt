@@ -1,0 +1,55 @@
+01|hello.client.name changed|AUqvydi3Bq6C0Ml3_nmA_a4lDFmYsV7XKafItaXmRtY|v2:detected|v1:UNDETECTED
+02|hello.client.pid changed|NkmdHTJHWigMrNoG6MchDGukC2YcbtkbrsH3UvmdYbA|v2:detected|v1:detected
+03|hello.client.version changed|7vvqzK7eyjJDE3OV-rjKQx08hqaKVZG4EwbUSaK3d-I|v2:detected|v1:UNDETECTED
+04|hello.id changed|a-MVvWdjF6WbpkIdO9gCOeWnfqutHv7UihJ12gvFftM|v2:detected|v1:UNDETECTED
+05|hello.nonce_c changed|e3EwK6vL0yn3HrD0Ucdvt90tMjY-E92S4qwSF_avwB4|v2:detected|v1:detected
+06|hello.type changed|Qo023wxB74sMEilVnoGI7JrURcgKZ42OfcvsqlUOhpc|v2:detected|v1:UNDETECTED
+07|hello.v.0 changed|MCEI8rAJlLlatUKBdMQ4oqkEFKjwEYraKjvv9W1HC1s|v2:detected|v1:UNDETECTED
+08|hello.want_class changed|vZhe9xGASkjQ5_Ro9g9bcfdYKCWWx0JHZwAt3vNaxAw|v2:detected|v1:UNDETECTED
+09|hello.<root>.client removed|TGMHxv7Rzw3epNs7Pfv2XTKNVLuop2R9btAlNSu87jk|v2:detected|v1:detected
+10|hello.<root>.id removed|173S2DjfwneSlF6v8bqj50ftIEHAdAVAfMa7rf90eCE|v2:detected|v1:UNDETECTED
+11|hello.<root>.nonce_c removed|xZY7z2HT3fYZ4413k_iS_SwE3y_ZQ417aA49keOJ_hc|v2:detected|v1:detected
+12|hello.<root>.type removed|a2R7d9zWgkbIiBcS0LFmAV6lH11bW3VPJ8x3f-MDCV8|v2:detected|v1:UNDETECTED
+13|hello.<root>.v removed|WlGN0NFsBWnzaG4f9h-euHA479Plj8WOepTKmOrjhEo|v2:detected|v1:UNDETECTED
+14|hello.<root>.want_class removed|ty7Qs0wp7hsTlfxkOPedRQqVBLPOwzYhzpsrVzb5KRQ|v2:detected|v1:UNDETECTED
+15|hello.<root> + unknown field|xTam80gCN-hknfT4aYHPgRTLN2B7xtfEegvrtHGGgjY|v2:detected|v1:UNDETECTED
+16|hello.client.name removed|QkUrtgUUKIEzqe7MjA1y2ANy74I3VQgCJhvcn8n_ax8|v2:detected|v1:UNDETECTED
+17|hello.client.pid removed|NidjBBJh_583MZtC_YxAKVZ29oGZXzNMd44UWVA0g20|v2:detected|v1:detected
+18|hello.client.version removed|5RN-wpge0iJVFziCGtXfG-NjbENFyfXiaDcGYFVmXpo|v2:detected|v1:UNDETECTED
+19|hello.client + unknown field|I9LBrHvyqdDqnYytX4A6tpjIOy3kRDwu0AFkQnyI2o8|v2:detected|v1:UNDETECTED
+20|hello.v + element|Se7SKaQ-URGGCdzSR2kgB4ZAOiy0sFwXGgT-HOWCPq8|v2:detected|v1:UNDETECTED
+21|hello_ack.build changed|ExoigtNJCLWKHFeJEoJJirBa1jJwXr9ZhptRtrY2dYc|v2:detected|v1:UNDETECTED
+22|hello_ack.caps.0 changed|1fChV6uB88JNyJPX4meZjPrahzUe2Vp2wYelR5aPmoE|v2:detected|v1:UNDETECTED
+23|hello_ack.caps.1 changed|JwwBMpSEIqfdCUlKjn8oTdFNkfLHygtnVT8hGJ8eWio|v2:detected|v1:UNDETECTED
+24|hello_ack.id changed|uH4F2Z7bnAao_LzfxTAfVoYY0f3eDv8mKl8KN30LRAg|v2:detected|v1:UNDETECTED
+25|hello_ack.limits.max_frame changed|oKNkxi0OjLibacKoMrYNT7hJIe_bt9c_0YR0uThh8EY|v2:detected|v1:UNDETECTED
+26|hello_ack.limits.max_inflight changed|U9Y-px9YOhFzzV7-uOHhfG4IxnDWzniAPncId1f5l88|v2:detected|v1:UNDETECTED
+27|hello_ack.limits.ping_ms changed|JTJr0zGKlAnqnoTvNV8vCeeoTJBLSnEGqNkkDOG98SQ|v2:detected|v1:UNDETECTED
+28|hello_ack.limits.read_scanned changed|xe5Ou5w6xC5hFdZZJS5SGpbGq69sSJ7er2lwiqn41r8|v2:detected|v1:UNDETECTED
+29|hello_ack.limits.read_returned changed|mCOXWc-UYf97mxT2yrRZKtKbPL7Ylcmk4e6cOaRbIpU|v2:detected|v1:UNDETECTED
+30|hello_ack.max_class changed|p_IowLzceR2Wkcxw9hGcKPso-zlkkjehYoMGrIN2yRY|v2:detected|v1:UNDETECTED
+31|hello_ack.nonce_s changed|F5r0f8q5oYeYuQvRzT5UT96PnXZJCwwKdtiZ8ttOjAs|v2:detected|v1:detected
+32|hello_ack.pid changed|AIOJ4hRWTCVQFXlNDe7SzTIuEua6MJ-8P_brKaUXsZw|v2:detected|v1:detected
+33|hello_ack.session_id changed|ubIOcNg0gLJ7yiZofQMBKSn_kxnlSy9Tob_l5QLGPXQ|v2:detected|v1:detected
+34|hello_ack.type changed|fWd7AHIwF2WBa6A7eT_6VLciCteGJZS9nWEftHagrtw|v2:detected|v1:UNDETECTED
+35|hello_ack.v changed|5Ml6TUIkU5pTASzeu0RtnqpbrDdE8pbZaQ0cRus5bQo|v2:detected|v1:UNDETECTED
+36|hello_ack.<root>.build removed|cPokSHegLfmLz-8SUkWF3DHCZnw6ckPVSMJQV0qAy7U|v2:detected|v1:UNDETECTED
+37|hello_ack.<root>.caps removed|Da3JsxzdohAAhd_vRcfV5kjW7UdKGjU8Bnt-H0XqcZI|v2:detected|v1:UNDETECTED
+38|hello_ack.<root>.id removed|Iz5_-h_nis3CwKnkIfN9iAYR9l6PvW2LXlhVGhrYcPg|v2:detected|v1:UNDETECTED
+39|hello_ack.<root>.limits removed|6esgz0MEsKRxkvOEoUUAr0pDB6NEt0CDqZk0gTqxKEw|v2:detected|v1:UNDETECTED
+40|hello_ack.<root>.max_class removed|vJzfu_MOwA2S8gnagcp2W2PcJZSTyBR_BWmxTM0egzA|v2:detected|v1:UNDETECTED
+41|hello_ack.<root>.nonce_s removed|3zodjfAtXhjmHcUwGhLY6SkfCaM23W97ZQeB4RBQ3Z0|v2:detected|v1:detected
+42|hello_ack.<root>.pid removed|TqAi9cEbDmkiJCe1XZ6vtnd16voT0O2A3XA7vfuM1k0|v2:detected|v1:detected
+43|hello_ack.<root>.session_id removed|p0bWbJUp958r4UrMEul1KE_Tn_6s6nQrX-cIVjjdUjs|v2:detected|v1:detected
+44|hello_ack.<root>.type removed|5F7M-heFD43ei08nPJRxtzfwCbDHJaaL_VJSVxnPjXo|v2:detected|v1:UNDETECTED
+45|hello_ack.<root>.v removed|LySqAu91cfO6_8oEaU4TczsyNl4ffmhbfXcGmS3Oldg|v2:detected|v1:UNDETECTED
+46|hello_ack.<root> + unknown field|UgQ_LEqUe0w_WWO3Y2EkSpvpLyPhwcSG_wJr_c998Mk|v2:detected|v1:UNDETECTED
+47|hello_ack.caps + element|cvpOLfNusW8l2dKZVrsvzOnekAga0blcRYUlSrh1_08|v2:detected|v1:UNDETECTED
+48|hello_ack.caps reordered|o75GFd8zvKDGGyXuOF10AUIv2ZmYyvf98_h-P2I_jQY|v2:detected|v1:UNDETECTED
+49|hello_ack.caps - element|DXgFXmdG4fU1am0NzsR20tOqJcypH9aJ96XW15u0r54|v2:detected|v1:UNDETECTED
+50|hello_ack.limits.max_frame removed|Jj4VrbF2OlXyxxoonKL4tgYr9tEzMZmuPjXU1-tCVRE|v2:detected|v1:UNDETECTED
+51|hello_ack.limits.max_inflight removed|OUEkvNzmes9FNgOwB1qFcTRDuLqYfDvmPsAD8ivd3NE|v2:detected|v1:UNDETECTED
+52|hello_ack.limits.ping_ms removed|si8Qpo_V64iOX2b53wA342cHJYbWGhyNKXspFEj7MkE|v2:detected|v1:UNDETECTED
+53|hello_ack.limits.read_scanned removed|rntXmPDbO2pbhgTeVIBvB9jLoLyMg3usR2897V_nu-U|v2:detected|v1:UNDETECTED
+54|hello_ack.limits.read_returned removed|SUVN-EqBxz3KvWNgIO5ItUV3Vh3qrZ-yneM3TtC0JX4|v2:detected|v1:UNDETECTED
+55|hello_ack.limits + unknown field|t8NOXsa0K2mLrjNJYKu-B7O6ZCnLa61aPraucMB6IMM|v2:detected|v1:UNDETECTED

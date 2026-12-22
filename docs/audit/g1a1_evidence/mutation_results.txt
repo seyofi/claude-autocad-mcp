@@ -1,0 +1,43 @@
+N01 transcript omits the hello | KILLED | FAILED tests/test_protocol_conformance.py::test_pt15_tv03_handshake_vectors_are_reproduced_end_to_en
+N02 transcript omits hello_ack.limits | KILLED | FAILED tests/test_protocol_conformance.py::test_pt15_tv03_handshake_vectors_are_reproduced_end_to_en
+N03 transcript omits hello_ack.max_class | KILLED | FAILED tests/test_protocol_conformance.py::test_pt15_tv03_handshake_vectors_are_reproduced_end_to_en
+N04 transcript omits the length prefixes | KILLED | FAILED tests/test_protocol_conformance.py::test_pt15_tv03_handshake_vectors_are_reproduced_end_to_en
+N05 proof_s omits the transcript | KILLED | FAILED tests/test_protocol_conformance.py::test_pt15_tv03_handshake_vectors_are_reproduced_end_to_en
+N06 proof_c omits proof_s | KILLED | FAILED tests/test_protocol_conformance.py::test_pt15_tv03_handshake_vectors_are_reproduced_end_to_en
+N07 proof_c uses the connector label | KILLED | FAILED tests/test_protocol_conformance.py::test_pt15_tv03_handshake_vectors_are_reproduced_end_to_en
+N08 pid order not swapped in proof_c | KILLED | FAILED tests/test_protocol_conformance.py::test_pt15_tv03_handshake_vectors_are_reproduced_end_to_en
+N09 ok_proof omits the transcript | KILLED | FAILED tests/test_protocol_conformance.py::test_pt15_tv03_handshake_vectors_are_reproduced_end_to_en
+N10 version 1 not withdrawn | KILLED | FAILED tests/test_protocol_conformance.py::test_pt11_version_negotiation_fails_closed_and_selects_th
+N11 plain == for the proof comparison | KILLED | FAILED tests/test_protocol_amendment.py::test_nt25_proof_comparison_is_constant_time_by_construction
+N12 connector ignores the hello in the transcript | KILLED | FAILED tests/test_protocol_conformance.py::test_pt01_tv01_ping_frame_and_pong_echo
+N13 connector never checks proof_c | KILLED | FAILED tests/test_protocol_conformance.py::test_pt12_wrong_proofs_throttle_and_lock_authentication
+N14 connector sends a constant ok_proof | KILLED | FAILED tests/test_protocol_conformance.py::test_pt01_tv01_ping_frame_and_pong_echo
+N15 client hashes an empty hello | KILLED | FAILED tests/test_protocol_conformance.py::test_pt18_replaying_a_recorded_session_is_useless
+N16 client skips the proof_s check | KILLED | FAILED tests/test_protocol_properties.py::test_client_rejects_a_forged_connector_proof
+N17 client skips the ok_proof check | KILLED | FAILED tests/test_protocol_amendment.py::test_nt20_a_forged_auth_ok_never_makes_the_client_ready[wro
+N18 client accepts a version it did not offer | KILLED | FAILED tests/test_protocol_properties.py::test_client_bounds_the_parameters_the_proof_does_not_authe
+N19 ok_proof optional in the schema | KILLED | FAILED tests/test_protocol_amendment.py::test_nt20_a_forged_auth_ok_never_makes_the_client_ready[ok_
+N20 magic back to CCB1 | KILLED | FAILED tests/test_protocol_conformance.py::test_pt01_tv01_ping_frame_and_pong_echo
+M01 replay check removed | KILLED | FAILED tests/test_protocol_conformance.py::test_pt16_duplicate_request_id_is_not_executed_twice
+M02 class ceiling removed | KILLED | FAILED tests/test_protocol_conformance.py::test_pt19_class_ceiling_and_reserved_message_types
+M05 oversize header accepted | KILLED | FAILED tests/test_protocol_conformance.py::test_pt03_oversize_header_is_refused_before_any_body_is_b
+M06 frame timeout off by one | KILLED | FAILED tests/test_protocol_conformance.py::test_pt05_header_trickle_is_closed_within_five_seconds
+M07 duplicate keys allowed | KILLED | FAILED tests/test_protocol_conformance.py::test_pt07_duplicate_and_illegal_keys[{"a":1,"a":2}]
+M08 NaN/Infinity accepted | KILLED | FAILED tests/test_protocol_conformance.py::test_pt08_nan_infinity_hex_trailing_data_and_oversized_in
+M09 sequence check removed | KILLED | FAILED tests/test_protocol_conformance.py::test_pt17_sequence_gaps_and_regressions_are_fatal
+M10 audit hash ignores the previous hash | KILLED | FAILED tests/test_protocol_properties.py::test_tv04_chain_vectors_and_a_clean_chain_verifies
+M11 verifier skips hash recomputation | KILLED | FAILED tests/test_protocol_properties.py::test_audit_tamper_detection_pinpoints_the_first_bad_record
+M12 audit sink failure swallowed | KILLED | FAILED tests/test_protocol_conformance.py::test_pt31_audit_failure_refuses_the_operation_before_exec
+M13 bool accepted as integer | KILLED | FAILED tests/test_protocol_conformance.py::test_booleans_floats_and_strings_are_never_accepted_as_in
+M15 claimed pid not compared with the peer | KILLED | FAILED tests/test_protocol_conformance.py::test_pt32_peer_identity_checks_are_modelled_as_heuristics
+M17 client accepts any max_class | KILLED | FAILED tests/test_protocol_properties.py::test_client_bounds_the_parameters_the_proof_does_not_authe
+M18 connector accepts a reused client nonce | KILLED | FAILED tests/test_protocol_conformance.py::test_pt18_replaying_a_recorded_session_is_useless
+M19 auth throttle disabled | KILLED | FAILED tests/test_protocol_conformance.py::test_pt12_wrong_proofs_throttle_and_lock_authentication
+M20 class mismatch check removed | KILLED | FAILED tests/test_protocol_conformance.py::test_pt20_declared_class_must_match_the_connector_table
+M21 depth limit 16 -> 64 | KILLED | FAILED tests/test_protocol_conformance.py::test_pt09_depth_string_and_array_limits_are_exact
+M22 response size cap ignored | KILLED | FAILED tests/test_protocol_conformance.py::test_pt30_truncation_cursor_binding_and_response_cap
+M23 heartbeat loss never closes | KILLED | FAILED tests/test_protocol_conformance.py::test_pt26_heartbeat_loss_closes_and_aborts_work
+M24 request deadline ignored | KILLED | FAILED tests/test_protocol_conformance.py::test_pt24_deadline_aborts_work_at_a_slice_boundary
+M25 cancel ignored | KILLED | FAILED tests/test_protocol_conformance.py::test_pt25_cancel_aborts_the_running_request_only
+M26 unvalidated id echoed in errors | KILLED | FAILED tests/test_protocol_conformance.py::test_pt10_schema_violations_are_rejected_and_never_execut
+killed: 42 survived: 0 pattern problems: 0 total: 42

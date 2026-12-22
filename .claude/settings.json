@@ -1,0 +1,19 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__claude-cad-bridge__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PROJECT_DIR}/.venv/Scripts/python.exe",
+            "args": ["-I", "${CLAUDE_PROJECT_DIR}/.claude/hooks/mcp_approval_gate.py"],
+            "onFailure": "block",
+            "timeout": 15,
+            "statusMessage": "claude-cad-bridge approval gate"
+          }
+        ]
+      }
+    ]
+  }
+}
